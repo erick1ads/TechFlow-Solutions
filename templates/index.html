@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="heading">
+  <div><p class="eyebrow">PAINEL DE CONTROLE</p><h1>Gerenciador de Tarefas</h1><p class="muted">Acompanhe atividades, prioridades e andamento da equipe.</p></div>
+  <a class="button" href="{{ url_for('create_task') }}">+ Nova tarefa</a>
+</section>
+<form class="filters" method="get">
+  <label>Status
+    <select name="status"><option value="">Todos</option>{% for s in ['A Fazer','Em Progresso','Concluída'] %}<option {% if selected_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  </label>
+  <label>Prioridade
+    <select name="priority"><option value="">Todas</option>{% for p in ['Baixa','Média','Alta'] %}<option {% if selected_priority == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select>
+  </label>
+  <button class="button secondary" type="submit">Filtrar</button><a class="clear" href="{{ url_for('index') }}">Limpar</a>
+</form>
+<section class="task-list">
+{% for task in tasks %}
+  <article class="task">
+    <div class="task-main"><div class="chips"><span class="chip priority-{{ task.priority|lower }}">{{ task.priority }}</span><span class="chip status">{{ task.status }}</span></div>
+      <h2>{{ task.title }}</h2><p>{{ task.description or 'Sem descrição.' }}</p></div>
+    <div class="actions"><a href="{{ url_for('edit_task', task_id=task.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Excluir esta tarefa?')"><button class="link danger" type="submit">Excluir</button></form></div>
+  </article>
+{% else %}
+  <div class="empty"><h2>Nenhuma tarefa encontrada</h2><p>Cadastre uma tarefa ou ajuste os filtros.</p></div>
+{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-card">
+<h1>{{ 'Editar tarefa' if task else 'Nova tarefa' }}</h1>
+<form method="post">
+  <label>Título <input name="title" required maxlength="100" value="{{ task.title if task else '' }}" placeholder="Ex.: Separar pedidos prioritários"></label>
+  <label>Descrição <textarea name="description" rows="4" placeholder="Detalhes da atividade">{{ task.description if task else '' }}</textarea></label>
+  <label>Prioridade <select name="priority">{% for p in ['Baixa','Média','Alta'] %}<option {% if task and task.priority == p %}selected{% elif not task and p == 'Média' %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+  {% if task %}<label>Status <select name="status">{% for s in ['A Fazer','Em Progresso','Concluída'] %}<option {% if task.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>{% endif %}
+  <div class="form-actions"><button class="button" type="submit">Salvar</button><a class="clear" href="{{ url_for('index') }}">Cancelar</a></div>
+</form>
+</section>
+{% endblock %}
